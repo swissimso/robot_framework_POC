@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.12.5 on win32)" generated="2025-10-16T11:56:25.689606" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="F:\Work\Python\robot_framework_POC\tests">
+<suite id="s1-s1" name="Calculator Addition" source="F:\Work\Python\robot_framework_POC\tests\calculator_addition.robot">
+<kw name="Open Calculator" owner="CalculatorPage" type="SETUP">
+<kw name="Start Process" owner="Process">
+<msg time="2025-10-16T11:56:25.869657" level="INFO">Starting process:
+C:\Windows\System32\calc.exe</msg>
+<msg time="2025-10-16T11:56:25.875086" level="INFO">${p} = &lt;Popen: returncode: None args: 'C:\\Windows\\System32\\calc.exe'&gt;</msg>
+<var>${p}</var>
+<arg>${APP_PATH}</arg>
+<arg>shell=True</arg>
+<arg>stdout=NONE</arg>
+<arg>stderr=NONE</arg>
+<doc>Starts a new process on background.</doc>
+<status status="PASS" start="2025-10-16T11:56:25.869657" elapsed="0.005429"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-10-16T11:56:25.876090" level="INFO">${CALC_PROC} = &lt;Popen: returncode: None args: 'C:\\Windows\\System32\\calc.exe'&gt;</msg>
+<arg>${CALC_PROC}</arg>
+<arg>${p}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-10-16T11:56:25.875086" elapsed="0.001004"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Control Window" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:25.975293" level="INFO">Getting element with locator: name:Calculator and type:WindowControl</msg>
+<msg time="2025-10-16T11:56:25.976302" level="INFO">Resulted root element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator='name:Calculator and type:WindowControl', name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:25.976302" level="INFO">Locator 'name:Calculator and type:WindowControl' produced matcher: MatchObject(locators=[('Name', 'Calculator', 0), ('ControlType', 'WindowControl', 0)], _classes=set(), max_level=0)</msg>
+<msg time="2025-10-16T11:56:27.146023" level="INFO">Returning element: WindowsElement(item=&lt;WindowControl ClassName='ApplicationFrameWindow' AutomationId= Rect=(1356,173,1858,983)[502x810] Name='Calculator' Handle=0x720860(7473248)&gt;, locator='name:Calculator and type:WindowControl', name='Calculator', automation_id='', control_type='WindowControl', class_name='ApplicationFrameWindow', left=1356, right=1858, top=173, bottom=983, width=502, height=810, xcenter=1607, ycenter=578)</msg>
+<arg>${WINDOW}</arg>
+<tag>window</tag>
+<doc>Controls the window defined by the locator.</doc>
+<status status="PASS" start="2025-10-16T11:56:25.876090" elapsed="1.781688"/>
+</kw>
+<arg>40x</arg>
+<arg>200 ms</arg>
+<arg>Control Window</arg>
+<arg>${WINDOW}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2025-10-16T11:56:25.876090" elapsed="1.782261"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-16T11:56:27.958773" level="INFO">Slept 300 milliseconds.</msg>
+<arg>0.3</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-16T11:56:27.658351" elapsed="0.300422"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:25.868237" elapsed="2.090536"/>
+</kw>
+<test id="s1-s1-t1" name="Add Two Numbers — Check Result" line="7">
+<kw name="Given Calculator is ready">
+<kw name="Clear Calculator" owner="CalculatorPage">
+<kw name="Click Button" owner="Utils">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:27.959914" level="INFO">Getting element with locator: id:clearEntryButton</msg>
+<msg time="2025-10-16T11:56:27.960924" level="INFO">Resulted root element: WindowsElement(item=&lt;WindowControl ClassName='ApplicationFrameWindow' AutomationId= Rect=(1356,173,1858,983)[502x810] Name='Calculator' Handle=0x720860(7473248)&gt;, locator='name:Calculator and type:WindowControl', name='Calculator', automation_id='', control_type='WindowControl', class_name='ApplicationFrameWindow', left=1356, right=1858, top=173, bottom=983, width=502, height=810, xcenter=1607, ycenter=578)</msg>
+<msg time="2025-10-16T11:56:27.960924" level="INFO">Locator 'id:clearEntryButton' produced matcher: MatchObject(locators=[('AutomationId', 'clearEntryButton', 0)], _classes=set(), max_level=0)</msg>
+<msg time="2025-10-16T11:56:27.973564" level="INFO">Returning element: WindowsElement(item=&lt;ButtonControl ClassName='Button' AutomationId=clearEntryButton Rect=(1491,493,1605,568)[114x75] Name='Clear entry' Handle=0x0(0)&gt;, locator='id:clearEntryButton', name='Clear entry', automation_id='clearEntryButton', control_type='ButtonControl', class_name='Button', left=1491, right=1605, top=493, bottom=568, width=114, height=75, xcenter=1548, ycenter=530)</msg>
+<arg>${locator}</arg>
+<tag>action</tag>
+<tag>mouse</tag>
+<doc>Mouse click on element matching given locator.</doc>
+<status status="PASS" start="2025-10-16T11:56:27.959914" elapsed="0.582310"/>
+</kw>
+<arg>20x</arg>
+<arg>300 ms</arg>
+<arg>Click</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2025-10-16T11:56:27.959914" elapsed="0.582310"/>
+</kw>
+<arg>${BTN_CLEAR}</arg>
+<status status="PASS" start="2025-10-16T11:56:27.959914" elapsed="0.582310"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:27.959914" elapsed="0.582310"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:27.958773" elapsed="0.583451"/>
+</kw>
+<kw name="When I add numbers">
+<kw name="Enter Number" owner="CalculatorPage">
+<for flavor="IN">
+<iter>
+<kw name="Click Digit" owner="CalculatorPage">
+<arg>${ch}</arg>
+<status status="NOT RUN" start="2025-10-16T11:56:28.543229" elapsed="0.000000"/>
+</kw>
+<var name="${ch}"/>
+<status status="NOT RUN" start="2025-10-16T11:56:28.543229" elapsed="0.000000"/>
+</iter>
+<msg time="2025-10-16T11:56:28.543229" level="FAIL">Variable '@{list}' not found.</msg>
+<var>${ch}</var>
+<value>@{list}</value>
+<value>${number}</value>
+<status status="FAIL" start="2025-10-16T11:56:28.543229" elapsed="0.000000">Variable '@{list}' not found.</status>
+</for>
+<arg>${a}</arg>
+<status status="FAIL" start="2025-10-16T11:56:28.542224" elapsed="0.001005">Variable '@{list}' not found.</status>
+</kw>
+<kw name="Press Plus" owner="CalculatorPage">
+<status status="NOT RUN" start="2025-10-16T11:56:28.544231" elapsed="0.000000"/>
+</kw>
+<kw name="Enter Number" owner="CalculatorPage">
+<arg>${b}</arg>
+<status status="NOT RUN" start="2025-10-16T11:56:28.544231" elapsed="0.000000"/>
+</kw>
+<kw name="Press Equals" owner="CalculatorPage">
+<status status="NOT RUN" start="2025-10-16T11:56:28.544231" elapsed="0.000000"/>
+</kw>
+<arg>12</arg>
+<arg>7</arg>
+<status status="FAIL" start="2025-10-16T11:56:28.542224" elapsed="0.002007">Variable '@{list}' not found.</status>
+</kw>
+<kw name="Then Result should be">
+<arg>19</arg>
+<status status="NOT RUN" start="2025-10-16T11:56:28.544231" elapsed="0.000000"/>
+</kw>
+<tag>smoke</tag>
+<status status="FAIL" start="2025-10-16T11:56:27.958773" elapsed="0.585458">Variable '@{list}' not found.</status>
+</test>
+<kw name="Close Calculator" owner="CalculatorPage" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Control Window" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:28.546496" level="INFO">Getting element with locator: name:Calculator and type:WindowControl</msg>
+<msg time="2025-10-16T11:56:28.546496" level="INFO">Resulted root element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator='name:Calculator and type:WindowControl', name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:28.546496" level="INFO">Locator 'name:Calculator and type:WindowControl' produced matcher: MatchObject(locators=[('Name', 'Calculator', 0), ('ControlType', 'WindowControl', 0)], _classes=set(), max_level=0)</msg>
+<msg time="2025-10-16T11:56:28.592393" level="INFO">Returning element: WindowsElement(item=&lt;WindowControl ClassName='ApplicationFrameWindow' AutomationId= Rect=(1356,173,1858,983)[502x810] Name='Calculator' Handle=0x720860(7473248)&gt;, locator='name:Calculator and type:WindowControl', name='Calculator', automation_id='', control_type='WindowControl', class_name='ApplicationFrameWindow', left=1356, right=1858, top=173, bottom=983, width=502, height=810, xcenter=1607, ycenter=578)</msg>
+<arg>${WINDOW}</arg>
+<tag>window</tag>
+<doc>Controls the window defined by the locator.</doc>
+<status status="PASS" start="2025-10-16T11:56:28.545493" elapsed="0.548322"/>
+</kw>
+<arg>Control Window</arg>
+<arg>${WINDOW}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:28.544231" elapsed="0.549584"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Window" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:29.094893" level="INFO">Getting element with locator: None</msg>
+<msg time="2025-10-16T11:56:29.095983" level="INFO">Resulted root element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:29.097037" level="INFO">Getting element with locator: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:29.098041" level="INFO">Returning element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:29.098041" level="INFO">Closing window with name: Desktop 1 (PID: 1604)</msg>
+<msg time="2025-10-16T11:56:29.099110" level="WARN">Couldn't close window WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080) due to: [WinError 5] Access is denied</msg>
+<tag>window</tag>
+<doc>Closes identified windows or logs the problems.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.093815" elapsed="0.005295"/>
+</kw>
+<arg>Close Window</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.093815" elapsed="0.005295"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-16T11:56:29.399264" level="INFO">Slept 300 milliseconds.</msg>
+<arg>0.3</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.099110" elapsed="0.300154"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Terminate Process" owner="Process">
+<msg time="2025-10-16T11:56:29.399264" level="INFO">Forcefully killing process.</msg>
+<msg time="2025-10-16T11:56:29.399264" level="INFO">Process completed.</msg>
+<arg>${CALC_PROC}</arg>
+<arg>kill=True</arg>
+<doc>Stops the process gracefully or forcefully.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.399264" elapsed="0.000000"/>
+</kw>
+<arg>Terminate Process</arg>
+<arg>${CALC_PROC}</arg>
+<arg>kill=True</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.399264" elapsed="0.000000"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Run Process" owner="Process">
+<msg time="2025-10-16T11:56:29.399264" level="INFO">Starting process:
+taskkill /IM CalculatorApp.exe /F</msg>
+<msg time="2025-10-16T11:56:29.399264" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-10-16T11:56:29.442192" level="INFO">Process completed.</msg>
+<arg>taskkill</arg>
+<arg>/IM</arg>
+<arg>CalculatorApp.exe</arg>
+<arg>/F</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.399264" elapsed="0.042928"/>
+</kw>
+<arg>Run Process</arg>
+<arg>taskkill</arg>
+<arg>/IM</arg>
+<arg>CalculatorApp.exe</arg>
+<arg>/F</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.399264" elapsed="0.042928"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Run Process" owner="Process">
+<msg time="2025-10-16T11:56:29.442192" level="INFO">Starting process:
+taskkill /IM calc.exe /F</msg>
+<msg time="2025-10-16T11:56:29.442192" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-10-16T11:56:29.494188" level="INFO">Process completed.</msg>
+<arg>taskkill</arg>
+<arg>/IM</arg>
+<arg>calc.exe</arg>
+<arg>/F</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.442192" elapsed="0.051996"/>
+</kw>
+<arg>Run Process</arg>
+<arg>taskkill</arg>
+<arg>/IM</arg>
+<arg>calc.exe</arg>
+<arg>/F</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.442192" elapsed="0.051996"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:28.544231" elapsed="0.949957"/>
+</kw>
+<status status="FAIL" start="2025-10-16T11:56:25.705372" elapsed="3.788816"/>
+</suite>
+<suite id="s1-s2" name="dumpLocators" source="F:\Work\Python\robot_framework_POC\tests\dumpLocators.robot">
+<kw name="Open Calculator" owner="CalculatorPage" type="SETUP">
+<kw name="Start Process" owner="Process">
+<msg time="2025-10-16T11:56:29.499192" level="INFO">Starting process:
+C:\Windows\System32\calc.exe</msg>
+<msg time="2025-10-16T11:56:29.499192" level="INFO">${p} = &lt;Popen: returncode: None args: 'C:\\Windows\\System32\\calc.exe'&gt;</msg>
+<var>${p}</var>
+<arg>${APP_PATH}</arg>
+<arg>shell=True</arg>
+<arg>stdout=NONE</arg>
+<arg>stderr=NONE</arg>
+<doc>Starts a new process on background.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.499192" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-10-16T11:56:29.499192" level="INFO">${CALC_PROC} = &lt;Popen: returncode: None args: 'C:\\Windows\\System32\\calc.exe'&gt;</msg>
+<arg>${CALC_PROC}</arg>
+<arg>${p}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.499192" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Control Window" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:29.499192" level="INFO">Getting element with locator: name:Calculator and type:WindowControl</msg>
+<msg time="2025-10-16T11:56:29.499192" level="INFO">Resulted root element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator='name:Calculator and type:WindowControl', name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:29.499192" level="INFO">Locator 'name:Calculator and type:WindowControl' produced matcher: MatchObject(locators=[('Name', 'Calculator', 0), ('ControlType', 'WindowControl', 0)], _classes=set(), max_level=0)</msg>
+<msg time="2025-10-16T11:56:30.622480" level="INFO">Returning element: WindowsElement(item=&lt;WindowControl ClassName='ApplicationFrameWindow' AutomationId= Rect=(1356,173,1858,983)[502x810] Name='Calculator' Handle=0x8608F4(8784116)&gt;, locator='name:Calculator and type:WindowControl', name='Calculator', automation_id='', control_type='WindowControl', class_name='ApplicationFrameWindow', left=1356, right=1858, top=173, bottom=983, width=502, height=810, xcenter=1607, ycenter=578)</msg>
+<arg>${WINDOW}</arg>
+<tag>window</tag>
+<doc>Controls the window defined by the locator.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.499192" elapsed="1.624710"/>
+</kw>
+<arg>40x</arg>
+<arg>200 ms</arg>
+<arg>Control Window</arg>
+<arg>${WINDOW}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2025-10-16T11:56:29.499192" elapsed="1.624710"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-16T11:56:31.424223" level="INFO">Slept 300 milliseconds.</msg>
+<arg>0.3</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-16T11:56:31.123902" elapsed="0.300321"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:29.499192" elapsed="1.925031"/>
+</kw>
+<test id="s1-s2-t1" name="Inspect Locators" line="7">
+<kw name="Dump Calculator Tree" owner="CalculatorPage">
+<kw name="Control Window" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:31.426272" level="INFO">Getting element with locator: name:Calculator and type:WindowControl</msg>
+<msg time="2025-10-16T11:56:31.426272" level="INFO">Resulted root element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator='name:Calculator and type:WindowControl', name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:31.426272" level="INFO">Locator 'name:Calculator and type:WindowControl' produced matcher: MatchObject(locators=[('Name', 'Calculator', 0), ('ControlType', 'WindowControl', 0)], _classes=set(), max_level=0)</msg>
+<msg time="2025-10-16T11:56:31.458327" level="INFO">Returning element: WindowsElement(item=&lt;WindowControl ClassName='ApplicationFrameWindow' AutomationId= Rect=(1356,173,1858,983)[502x810] Name='Calculator' Handle=0x8608F4(8784116)&gt;, locator='name:Calculator and type:WindowControl', name='Calculator', automation_id='', control_type='WindowControl', class_name='ApplicationFrameWindow', left=1356, right=1858, top=173, bottom=983, width=502, height=810, xcenter=1607, ycenter=578)</msg>
+<arg>${WINDOW}</arg>
+<tag>window</tag>
+<doc>Controls the window defined by the locator.</doc>
+<status status="PASS" start="2025-10-16T11:56:31.424223" elapsed="0.543956"/>
+</kw>
+<kw name="Print Tree" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:31.968179" level="INFO">Getting element with locator: None</msg>
+<msg time="2025-10-16T11:56:31.969214" level="INFO">Resulted root element: WindowsElement(item=&lt;WindowControl ClassName='ApplicationFrameWindow' AutomationId= Rect=(1356,173,1858,983)[502x810] Name='Calculator' Handle=0x8608F4(8784116)&gt;, locator='name:Calculator and type:WindowControl', name='Calculator', automation_id='', control_type='WindowControl', class_name='ApplicationFrameWindow', left=1356, right=1858, top=173, bottom=983, width=502, height=810, xcenter=1607, ycenter=578)</msg>
+<msg time="2025-10-16T11:56:31.970229" level="INFO">0-1. ControlType: WindowControl    ClassName: ApplicationFrameWindow    AutomationId:     Rect: (1356,173,1858,983)[502x810]    Name: Calculator    Handle: 0x8608F4(8784116)    Path: </msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">    1-1. ControlType: WindowControl    ClassName: ApplicationFrameTitleBarWindow    AutomationId: TitleBar    Rect: (1565,174,1847,222)[282x48]    Name: Calculator    Handle: 0x150924(1378596)    Path: 1</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">        2-1. ControlType: MenuBarControl    ClassName:     AutomationId: SystemMenuBar    Rect: (0,0,0,0)[0x0]    Name: System    Handle: 0x0(0)    Path: 1|1</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">            3-1. ControlType: MenuItemControl    ClassName:     AutomationId:     Rect: (0,0,0,0)[0x0]    Name: System    Handle: 0x0(0)    Path: 1|1|1</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">        2-2. ControlType: ButtonControl    ClassName:     AutomationId: Minimize    Rect: (1640,174,1709,222)[69x48]    Name: Minimise Calculator    Handle: 0x0(0)    Path: 1|2</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">        2-3. ControlType: ButtonControl    ClassName:     AutomationId: Maximize    Rect: (1709,174,1778,222)[69x48]    Name: Maximise Calculator    Handle: 0x0(0)    Path: 1|3</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">        2-4. ControlType: ButtonControl    ClassName:     AutomationId: Close    Rect: (1778,174,1847,222)[69x48]    Name: Close Calculator    Handle: 0x0(0)    Path: 1|4</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">    1-2. ControlType: WindowControl    ClassName: Windows.UI.Core.CoreWindow    AutomationId:     Rect: (1367,174,1847,972)[480x798]    Name: Calculator    Handle: 0x900772(9439090)    Path: 2</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">        2-1. ControlType: ImageControl    ClassName: Image    AutomationId: AppIcon    Rect: (1391,183,1421,213)[30x30]    Name:     Handle: 0x0(0)    Path: 2|1</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">        2-2. ControlType: TextControl    ClassName: TextBlock    AutomationId: AppName    Rect: (1439,186,1521,210)[82x24]    Name: Calculator    Handle: 0x0(0)    Path: 2|2</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">        2-3. ControlType: CustomControl    ClassName:     AutomationId: NavView    Rect: (1367,222,1847,972)[480x750]    Name:     Handle: 0x0(0)    Path: 2|3</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">            3-1. ControlType: ButtonControl    ClassName: Button    AutomationId: TogglePaneButton    Rect: (1373,231,1433,285)[60x54]    Name: Open Navigation    Handle: 0x0(0)    Path: 2|3|1</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">                4-1. ControlType: TextControl    ClassName: TextBlock    AutomationId: PaneTitleTextBlock    Rect: (0,0,0,0)[0x0]    Name:     Handle: 0x0(0)    Path: 2|3|1|1</msg>
+<msg time="2025-10-16T11:56:31.972984" level="INFO">            3-2. ControlType: GroupControl    ClassName: LandmarkTarget    AutomationId:     Rect: (1367,234,1847,965)[480x731]    Name:     Handle: 0x0(0)    Path: 2|3|2</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                4-1. ControlType: TextControl    ClassName:     AutomationId: CalculatorExpression    Rect: (0,0,0,0)[0x0]    Name: Expression is     Handle: 0x0(0)    Path: 2|3|2|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                4-2. ControlType: TextControl    ClassName:     AutomationId: CalculatorResults    Rect: (1367,328,1847,441)[480x113]    Name: Display is 0    Handle: 0x0(0)    Path: 2|3|2|2</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-1. ControlType: PaneControl    ClassName: ScrollViewer    AutomationId: TextContainer    Rect: (1385,328,1829,441)[444x113]    Name: 0    Handle: 0x0(0)    Path: 2|3|2|2|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId: NormalOutput    Rect: (1790,328,1829,420)[39x92]    Name: 0    Handle: 0x0(0)    Path: 2|3|2|2|1|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                4-3. ControlType: ButtonControl    ClassName: Button    AutomationId: HistoryButton    Rect: (1787,234,1835,282)[48x48]    Name: Open history flyout    Handle: 0x0(0)    Path: 2|3|2|3</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1799,246,1823,270)[24x24]    Name:     Handle: 0x0(0)    Path: 2|3|2|3|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                4-4. ControlType: GroupControl    ClassName: NamedContainerAutomationPeer    AutomationId: MemoryPanel    Rect: (1374,443,1842,490)[468x47]    Name: Memory controls    Handle: 0x0(0)    Path: 2|3|2|4</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-1. ControlType: ButtonControl    ClassName: Button    AutomationId: ClearMemoryButton    Rect: (1374,443,1449,490)[75x47]    Name: Clear all memory    Handle: 0x0(0)    Path: 2|3|2|4|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1398,455,1424,479)[26x24]    Name:     Handle: 0x0(0)    Path: 2|3|2|4|1|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-2. ControlType: ButtonControl    ClassName: Button    AutomationId: MemRecall    Rect: (1452,443,1527,490)[75x47]    Name: Memory recall    Handle: 0x0(0)    Path: 2|3|2|4|2</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1476,455,1503,479)[27x24]    Name:     Handle: 0x0(0)    Path: 2|3|2|4|2|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-3. ControlType: ButtonControl    ClassName: Button    AutomationId: MemPlus    Rect: (1530,443,1606,490)[76x47]    Name: Memory add    Handle: 0x0(0)    Path: 2|3|2|4|3</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1555,455,1582,479)[27x24]    Name:     Handle: 0x0(0)    Path: 2|3|2|4|3|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-4. ControlType: ButtonControl    ClassName: Button    AutomationId: MemMinus    Rect: (1609,443,1684,490)[75x47]    Name: Memory subtract    Handle: 0x0(0)    Path: 2|3|2|4|4</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1633,455,1660,479)[27x24]    Name:     Handle: 0x0(0)    Path: 2|3|2|4|4|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-5. ControlType: ButtonControl    ClassName: Button    AutomationId: memButton    Rect: (1687,443,1763,490)[76x47]    Name: Memory store    Handle: 0x0(0)    Path: 2|3|2|4|5</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1712,455,1738,479)[26x24]    Name:     Handle: 0x0(0)    Path: 2|3|2|4|5|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-6. ControlType: ButtonControl    ClassName: Button    AutomationId: MemoryButton    Rect: (1767,443,1842,490)[75x47]    Name: Open memory flyout    Handle: 0x0(0)    Path: 2|3|2|4|6</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1791,455,1818,479)[27x24]    Name:     Handle: 0x0(0)    Path: 2|3|2|4|6|1</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                4-5. ControlType: GroupControl    ClassName: NamedContainerAutomationPeer    AutomationId: DisplayControls    Rect: (1374,493,1842,568)[468x75]    Name: Display controls    Handle: 0x0(0)    Path: 2|3|2|5</msg>
+<msg time="2025-10-16T11:56:31.988862" level="INFO">                    5-1. ControlType: ButtonControl    ClassName: Button    AutomationId: percentButton    Rect: (1374,493,1489,568)[115x75]    Name: Percent    Handle: 0x0(0)    Path: 2|3|2|5|1</msg>
+<msg time="2025-10-16T11:56:32.004549" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1421,521,1442,542)[21x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|5|1|1</msg>
+<msg time="2025-10-16T11:56:32.004549" level="INFO">                    5-2. ControlType: ButtonControl    ClassName: Button    AutomationId: clearEntryButton    Rect: (1491,493,1605,568)[114x75]    Name: Clear entry    Handle: 0x0(0)    Path: 2|3|2|5|2</msg>
+<msg time="2025-10-16T11:56:32.005649" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1537,517,1561,545)[24x28]    Name: CE    Handle: 0x0(0)    Path: 2|3|2|5|2|1</msg>
+<msg time="2025-10-16T11:56:32.006655" level="INFO">                    5-3. ControlType: ButtonControl    ClassName: Button    AutomationId: clearButton    Rect: (1609,493,1723,568)[114x75]    Name: Clear    Handle: 0x0(0)    Path: 2|3|2|5|3</msg>
+<msg time="2025-10-16T11:56:32.006655" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1659,517,1672,545)[13x28]    Name: C    Handle: 0x0(0)    Path: 2|3|2|5|3|1</msg>
+<msg time="2025-10-16T11:56:32.007656" level="INFO">                    5-4. ControlType: ButtonControl    ClassName: Button    AutomationId: backSpaceButton    Rect: (1728,493,1842,568)[114x75]    Name: Backspace    Handle: 0x0(0)    Path: 2|3|2|5|4</msg>
+<msg time="2025-10-16T11:56:32.008658" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1775,521,1796,542)[21x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|5|4|1</msg>
+<msg time="2025-10-16T11:56:32.009659" level="INFO">                4-6. ControlType: GroupControl    ClassName: NamedContainerAutomationPeer    AutomationId: StandardFunctions    Rect: (1374,571,1723,647)[349x76]    Name: Standard functions    Handle: 0x0(0)    Path: 2|3|2|6</msg>
+<msg time="2025-10-16T11:56:32.010678" level="INFO">                    5-1. ControlType: ButtonControl    ClassName: Button    AutomationId: invertButton    Rect: (1374,571,1489,647)[115x76]    Name: Reciprocal    Handle: 0x0(0)    Path: 2|3|2|6|1</msg>
+<msg time="2025-10-16T11:56:32.011705" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1421,600,1442,621)[21x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|6|1|1</msg>
+<msg time="2025-10-16T11:56:32.011705" level="INFO">                    5-2. ControlType: ButtonControl    ClassName: Button    AutomationId: xpower2Button    Rect: (1491,571,1605,647)[114x76]    Name: Square    Handle: 0x0(0)    Path: 2|3|2|6|2</msg>
+<msg time="2025-10-16T11:56:32.012716" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1538,600,1558,621)[20x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|6|2|1</msg>
+<msg time="2025-10-16T11:56:32.012716" level="INFO">                    5-3. ControlType: ButtonControl    ClassName: Button    AutomationId: squareRootButton    Rect: (1609,571,1723,647)[114x76]    Name: Square root    Handle: 0x0(0)    Path: 2|3|2|6|3</msg>
+<msg time="2025-10-16T11:56:32.013750" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1655,600,1678,621)[23x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|6|3|1</msg>
+<msg time="2025-10-16T11:56:32.014791" level="INFO">                4-7. ControlType: GroupControl    ClassName: NamedContainerAutomationPeer    AutomationId: StandardOperators    Rect: (1728,571,1842,964)[114x393]    Name: Standard operators    Handle: 0x0(0)    Path: 2|3|2|7</msg>
+<msg time="2025-10-16T11:56:32.016293" level="INFO">                    5-1. ControlType: ButtonControl    ClassName: Button    AutomationId: divideButton    Rect: (1728,571,1842,647)[114x76]    Name: Divide by    Handle: 0x0(0)    Path: 2|3|2|7|1</msg>
+<msg time="2025-10-16T11:56:32.016293" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1775,600,1796,621)[21x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|7|1|1</msg>
+<msg time="2025-10-16T11:56:32.017315" level="INFO">                    5-2. ControlType: ButtonControl    ClassName: Button    AutomationId: multiplyButton    Rect: (1728,651,1842,727)[114x76]    Name: Multiply by    Handle: 0x0(0)    Path: 2|3|2|7|2</msg>
+<msg time="2025-10-16T11:56:32.018341" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1775,679,1796,700)[21x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|7|2|1</msg>
+<msg time="2025-10-16T11:56:32.018341" level="INFO">                    5-3. ControlType: ButtonControl    ClassName: Button    AutomationId: minusButton    Rect: (1728,730,1842,807)[114x77]    Name: Minus    Handle: 0x0(0)    Path: 2|3|2|7|3</msg>
+<msg time="2025-10-16T11:56:32.019355" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1775,758,1796,779)[21x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|7|3|1</msg>
+<msg time="2025-10-16T11:56:32.020358" level="INFO">                    5-4. ControlType: ButtonControl    ClassName: Button    AutomationId: plusButton    Rect: (1728,810,1842,886)[114x76]    Name: Plus    Handle: 0x0(0)    Path: 2|3|2|7|4</msg>
+<msg time="2025-10-16T11:56:32.020358" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1775,838,1796,859)[21x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|7|4|1</msg>
+<msg time="2025-10-16T11:56:32.020358" level="INFO">                    5-5. ControlType: ButtonControl    ClassName: Button    AutomationId: equalButton    Rect: (1728,888,1842,965)[114x77]    Name: Equals    Handle: 0x0(0)    Path: 2|3|2|7|5</msg>
+<msg time="2025-10-16T11:56:32.020358" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1775,916,1796,936)[21x20]    Name:     Handle: 0x0(0)    Path: 2|3|2|7|5|1</msg>
+<msg time="2025-10-16T11:56:32.020358" level="INFO">                4-8. ControlType: GroupControl    ClassName: NamedContainerAutomationPeer    AutomationId: NumberPad    Rect: (1374,651,1723,965)[349x314]    Name: Number pad    Handle: 0x0(0)    Path: 2|3|2|8</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                    5-1. ControlType: ButtonControl    ClassName: Button    AutomationId: num0Button    Rect: (1491,889,1605,965)[114x76]    Name: Zero    Handle: 0x0(0)    Path: 2|3|2|8|1</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1541,909,1556,945)[15x36]    Name: 0    Handle: 0x0(0)    Path: 2|3|2|8|1|1</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                    5-2. ControlType: ButtonControl    ClassName: Button    AutomationId: num1Button    Rect: (1374,810,1489,887)[115x77]    Name: One    Handle: 0x0(0)    Path: 2|3|2|8|2</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1426,830,1437,866)[11x36]    Name: 1    Handle: 0x0(0)    Path: 2|3|2|8|2|1</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                    5-3. ControlType: ButtonControl    ClassName: Button    AutomationId: num2Button    Rect: (1491,810,1605,887)[114x77]    Name: Two    Handle: 0x0(0)    Path: 2|3|2|8|3</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1541,830,1556,866)[15x36]    Name: 2    Handle: 0x0(0)    Path: 2|3|2|8|3|1</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                    5-4. ControlType: ButtonControl    ClassName: Button    AutomationId: num3Button    Rect: (1609,810,1723,887)[114x77]    Name: Three    Handle: 0x0(0)    Path: 2|3|2|8|4</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1659,830,1674,866)[15x36]    Name: 3    Handle: 0x0(0)    Path: 2|3|2|8|4|1</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                    5-5. ControlType: ButtonControl    ClassName: Button    AutomationId: num4Button    Rect: (1374,730,1489,806)[115x76]    Name: Four    Handle: 0x0(0)    Path: 2|3|2|8|5</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1423,750,1438,786)[15x36]    Name: 4    Handle: 0x0(0)    Path: 2|3|2|8|5|1</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                    5-6. ControlType: ButtonControl    ClassName: Button    AutomationId: num5Button    Rect: (1491,730,1605,806)[114x76]    Name: Five    Handle: 0x0(0)    Path: 2|3|2|8|6</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1541,750,1556,786)[15x36]    Name: 5    Handle: 0x0(0)    Path: 2|3|2|8|6|1</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                    5-7. ControlType: ButtonControl    ClassName: Button    AutomationId: num6Button    Rect: (1609,730,1723,806)[114x76]    Name: Six    Handle: 0x0(0)    Path: 2|3|2|8|7</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1659,750,1674,786)[15x36]    Name: 6    Handle: 0x0(0)    Path: 2|3|2|8|7|1</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                    5-8. ControlType: ButtonControl    ClassName: Button    AutomationId: num7Button    Rect: (1374,651,1489,728)[115x77]    Name: Seven    Handle: 0x0(0)    Path: 2|3|2|8|8</msg>
+<msg time="2025-10-16T11:56:32.024864" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1423,670,1438,706)[15x36]    Name: 7    Handle: 0x0(0)    Path: 2|3|2|8|8|1</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                    5-9. ControlType: ButtonControl    ClassName: Button    AutomationId: num8Button    Rect: (1491,651,1605,728)[114x77]    Name: Eight    Handle: 0x0(0)    Path: 2|3|2|8|9</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1541,670,1556,706)[15x36]    Name: 8    Handle: 0x0(0)    Path: 2|3|2|8|9|1</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                    5-10. ControlType: ButtonControl    ClassName: Button    AutomationId: num9Button    Rect: (1609,651,1723,728)[114x77]    Name: Nine    Handle: 0x0(0)    Path: 2|3|2|8|10</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1659,670,1674,706)[15x36]    Name: 9    Handle: 0x0(0)    Path: 2|3|2|8|10|1</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                    5-11. ControlType: ButtonControl    ClassName: Button    AutomationId: decimalSeparatorButton    Rect: (1609,889,1723,965)[114x76]    Name: Decimal separator    Handle: 0x0(0)    Path: 2|3|2|8|11</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                        6-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1663,909,1669,945)[6x36]    Name: .    Handle: 0x0(0)    Path: 2|3|2|8|11|1</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                4-9. ControlType: ButtonControl    ClassName: Button    AutomationId: negateButton    Rect: (1374,889,1489,965)[115x76]    Name: Positive negative    Handle: 0x0(0)    Path: 2|3|2|9</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                    5-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1420,917,1443,938)[23x21]    Name:     Handle: 0x0(0)    Path: 2|3|2|9|1</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">            3-3. ControlType: TextControl    ClassName: TextBlock    AutomationId: Header    Rect: (1439,236,1562,276)[123x40]    Name: Standard Calculator mode    Handle: 0x0(0)    Path: 2|3|3</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">            3-4. ControlType: ButtonControl    ClassName: Button    AutomationId: NormalAlwaysOnTopButton    Rect: (1577,234,1625,282)[48x48]    Name: Keep on top    Handle: 0x0(0)    Path: 2|3|4</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">                4-1. ControlType: TextControl    ClassName: TextBlock    AutomationId:     Rect: (1589,246,1613,270)[24x24]    Name:     Handle: 0x0(0)    Path: 2|3|4|1</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">    1-3. ControlType: PaneControl    ClassName: ApplicationFrameInputSinkWindow    AutomationId:     Rect: (1367,222,1847,972)[480x750]    Name:     Handle: 0x950918(9767192)    Path: 3</msg>
+<doc>Print a tree of control elements.</doc>
+<status status="PASS" start="2025-10-16T11:56:31.968179" elapsed="0.067853"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:31.424223" elapsed="0.611809"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:31.424223" elapsed="0.611809"/>
+</test>
+<kw name="Close Calculator" owner="CalculatorPage" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Control Window" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:32.036032" level="INFO">Getting element with locator: name:Calculator and type:WindowControl</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">Resulted root element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator='name:Calculator and type:WindowControl', name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:32.036032" level="INFO">Locator 'name:Calculator and type:WindowControl' produced matcher: MatchObject(locators=[('Name', 'Calculator', 0), ('ControlType', 'WindowControl', 0)], _classes=set(), max_level=0)</msg>
+<msg time="2025-10-16T11:56:32.084548" level="INFO">Returning element: WindowsElement(item=&lt;WindowControl ClassName='ApplicationFrameWindow' AutomationId= Rect=(1356,173,1858,983)[502x810] Name='Calculator' Handle=0x8608F4(8784116)&gt;, locator='name:Calculator and type:WindowControl', name='Calculator', automation_id='', control_type='WindowControl', class_name='ApplicationFrameWindow', left=1356, right=1858, top=173, bottom=983, width=502, height=810, xcenter=1607, ycenter=578)</msg>
+<arg>${WINDOW}</arg>
+<tag>window</tag>
+<doc>Controls the window defined by the locator.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.036032" elapsed="0.552329"/>
+</kw>
+<arg>Control Window</arg>
+<arg>${WINDOW}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.036032" elapsed="0.552329"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Window" owner="RPA.Windows">
+<msg time="2025-10-16T11:56:32.588361" level="INFO">Getting element with locator: None</msg>
+<msg time="2025-10-16T11:56:32.588361" level="INFO">Resulted root element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:32.588361" level="INFO">Getting element with locator: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:32.588361" level="INFO">Returning element: WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080)</msg>
+<msg time="2025-10-16T11:56:32.588361" level="INFO">Closing window with name: Desktop 1 (PID: 1604)</msg>
+<msg time="2025-10-16T11:56:32.588361" level="WARN">Couldn't close window WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080) due to: [WinError 5] Access is denied</msg>
+<tag>window</tag>
+<doc>Closes identified windows or logs the problems.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.588361" elapsed="0.000000"/>
+</kw>
+<arg>Close Window</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.588361" elapsed="0.000000"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-16T11:56:32.888713" level="INFO">Slept 300 milliseconds.</msg>
+<arg>0.3</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.588361" elapsed="0.300352"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Terminate Process" owner="Process">
+<msg time="2025-10-16T11:56:32.888713" level="INFO">Forcefully killing process.</msg>
+<msg time="2025-10-16T11:56:32.888713" level="INFO">Process completed.</msg>
+<arg>${CALC_PROC}</arg>
+<arg>kill=True</arg>
+<doc>Stops the process gracefully or forcefully.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.888713" elapsed="0.000000"/>
+</kw>
+<arg>Terminate Process</arg>
+<arg>${CALC_PROC}</arg>
+<arg>kill=True</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.888713" elapsed="0.000000"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Run Process" owner="Process">
+<msg time="2025-10-16T11:56:32.889994" level="INFO">Starting process:
+taskkill /IM CalculatorApp.exe /F</msg>
+<msg time="2025-10-16T11:56:32.891227" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-10-16T11:56:32.937944" level="INFO">Process completed.</msg>
+<arg>taskkill</arg>
+<arg>/IM</arg>
+<arg>CalculatorApp.exe</arg>
+<arg>/F</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.889994" elapsed="0.047950"/>
+</kw>
+<arg>Run Process</arg>
+<arg>taskkill</arg>
+<arg>/IM</arg>
+<arg>CalculatorApp.exe</arg>
+<arg>/F</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.889994" elapsed="0.047950"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Run Process" owner="Process">
+<msg time="2025-10-16T11:56:32.937944" level="INFO">Starting process:
+taskkill /IM calc.exe /F</msg>
+<msg time="2025-10-16T11:56:32.938946" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-10-16T11:56:32.983463" level="INFO">Process completed.</msg>
+<arg>taskkill</arg>
+<arg>/IM</arg>
+<arg>calc.exe</arg>
+<arg>/F</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.937944" elapsed="0.045519"/>
+</kw>
+<arg>Run Process</arg>
+<arg>taskkill</arg>
+<arg>/IM</arg>
+<arg>calc.exe</arg>
+<arg>/F</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2025-10-16T11:56:32.937944" elapsed="0.045519"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:32.036032" elapsed="0.947431"/>
+</kw>
+<status status="PASS" start="2025-10-16T11:56:29.494188" elapsed="3.489275"/>
+</suite>
+<status status="FAIL" start="2025-10-16T11:56:25.690607" elapsed="7.292856"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="1" fail="1" skip="0">Tests</stat>
+<stat name="Calculator Addition" id="s1-s1" pass="0" fail="1" skip="0">Tests.Calculator Addition</stat>
+<stat name="dumpLocators" id="s1-s2" pass="1" fail="0" skip="0">Tests.dumpLocators</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-10-16T11:56:29.099110" level="WARN">Couldn't close window WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080) due to: [WinError 5] Access is denied</msg>
+<msg time="2025-10-16T11:56:32.588361" level="WARN">Couldn't close window WindowsElement(item=&lt;PaneControl ClassName='#32769' AutomationId= Rect=(0,0,3840,2160)[3840x2160] Name='Desktop 1' Handle=0x1000C(65548)&gt;, locator=None, name='Desktop 1', automation_id='', control_type='PaneControl', class_name='#32769', left=0, right=3840, top=0, bottom=2160, width=3840, height=2160, xcenter=1920, ycenter=1080) due to: [WinError 5] Access is denied</msg>
+</errors>
+</robot>
