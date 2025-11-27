@@ -13,7 +13,7 @@ ${BTN_CLEAR}        id:clearEntryButton
 ${BTN_EQUALS}       id:equalButton
 ${BTN_PLUS}         id:plusButton
 ${BTN_0}            id:num0Button
-${BTN_1}            id:num1Button
+${BTN_1}            id:num1Button  # Däru nennt die "automationid" und nicht "id" und bei ihm gehts.
 ${BTN_2}            id:num2Button
 ${BTN_3}            id:num3Button
 ${BTN_4}            id:num4Button
